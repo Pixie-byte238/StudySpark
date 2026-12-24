@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySpark | Student Productivity</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span>✿</span> StudySpark</a><span class="tagline">A little progress every day 🌷</span><span class="date" id="today"></span></header>
+<main class="container">
+<section class="welcome"><div><p class="eyebrow">YOUR HAPPY STUDY SPACE</p><h1>Make today <em>count.</em></h1><p class="subheading">Plan your tasks, stay focused, and celebrate every little win.</p></div><div class="welcome-art">🌼📚</div></section>
+<section class="stats-grid">
+<article class="stat-card pink"><span>📘</span><p>Homework completed</p><strong>{{ completed }} <small>/ {{ total }}</small></strong></article>
+<article class="stat-card lilac"><span>✨</span><p>Homework progress</p><strong>{{ progress }}<small>%</small></strong></article>
+<article class="stat-card mint"><span>☀️</span><p>Little reminder</p><strong class="reminder">You've got this!</strong></article>
+</section>
+<div class="content-grid">
+<section class="panel" id="homework"><div class="panel-heading"><div><p class="eyebrow">STAY ON TOP OF IT</p><h2>Homework tracker</h2></div><b>📝</b></div>
+<form class="add-form" action="/homework/add" method="post"><input name="subject" placeholder="Subject" required><input name="task" placeholder="What do you need to do?" required><input name="due_date" type="date"><button class="primary-btn">+ Add</button></form>
+<div class="item-list">{% for item in homework %}<div class="list-item {% if item.done %}is-done{% endif %}"><form action="/homework/{{ item.id }}/toggle" method="post"><button class="check-btn">{% if item.done %}✓{% else %}○{% endif %}</button></form><div class="item-copy"><strong>{{ item.subject }}</strong><span>{{ item.task }}{% if item.due_date %} · Due {{ item.due_date }}{% endif %}</span></div><form action="/homework/{{ item.id }}/delete" method="post"><button class="delete-btn">×</button></form></div>{% else %}<p class="empty">No homework yet. Add your first task above 🌱</p>{% endfor %}</div></section>
+<section class="panel" id="timer"><div class="panel-heading"><div><p class="eyebrow">FOCUS TIME</p><h2>Study timer</h2></div><b>⏳</b></div>
+<div class="timer-face"><div class="timer-ring"><span id="timer-display">25:00</span><small>MINUTES</small></div></div><div class="timer-controls"><button class="primary-btn" id="start-btn">Start</button><button class="soft-btn" id="pause-btn">Pause</button><button class="soft-btn" id="reset-btn">Reset</button></div><p class="timer-note" id="timer-message">Try 25 minutes of focus, then take a short break.</p></section>
+<section class="panel" id="todo"><div class="panel-heading"><div><p class="eyebrow">SMALL STEPS, BIG WINS</p><h2>My to-do list</h2></div><b>🌈</b></div>
+<form class="todo-form" action="/todo/add" method="post"><input name="task" placeholder="Add a task for today..." required><button class="primary-btn">Add</button></form>
+<div class="item-list">{% for item in todos %}<div class="list-item {% if item.done %}is-done{% endif %}"><form action="/todo/{{ item.id }}/toggle" method="post"><button class="check-btn">{% if item.done %}✓{% else %}○{% endif %}</button></form><div class="item-copy"><strong>{{ item.task }}</strong></div><form action="/todo/{{ item.id }}/delete" method="post"><button class="delete-btn">×</button></form></div>{% else %}<p class="empty">Your list is waiting for a little plan ✨</p>{% endfor %}</div></section>
+<section class="panel" id="timetable"><div class="panel-heading"><div><p class="eyebrow">YOUR WEEK AT A GLANCE</p><h2>Class timetable</h2></div><b>🗓️</b></div>
+<form class="add-form timetable-form" action="/timetable/add" method="post"><select name="day">{% for day in ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] %}<option>{{ day }}</option>{% endfor %}</select><input name="time" type="time" required><input name="subject" placeholder="Subject / class" required><button class="primary-btn">+ Add</button></form>
+<div class="schedule-list">{% for item in timetable %}<div class="schedule-row"><span class="day-pill">{{ item.day[:3] }}</span><strong>{{ item.time }}</strong><span class="schedule-subject">{{ item.subject }}</span><form action="/timetable/{{ item.id }}/delete" method="post"><button class="delete-btn">×</button></form></div>{% else %}<p class="empty">Add your classes to build your timetable.</p>{% endfor %}</div></section>
+</div>
+<section class="progress-panel"><div><p class="eyebrow">LOOK HOW FAR YOU'VE COME</p><h2>Your progress 🌟</h2><p class="subheading">Every completed homework task is a step forward.</p></div><div class="progress-side"><div class="progress-label"><strong>{{ progress }}% complete</strong><span>{{ completed }} of {{ total }} tasks</span></div><div class="progress-track"><div class="progress-fill" style="width:{{ progress }}%"></div></div></div></section>
+<footer>Made with ☁️, curiosity & a little sparkle · StudySpark</footer>
+</main><script src="{{ url_for('static', filename='script.js') }}"></script></body></html>
